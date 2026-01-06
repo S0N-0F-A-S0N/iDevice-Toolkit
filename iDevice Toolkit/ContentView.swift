@@ -628,6 +628,7 @@ struct ContentView: View {
     @State private var hasEnabledTweaks: Bool = false
     @State private var showTerminalLog: Bool = false
     @State public var showFileManager: Bool = false
+    @State private var showPatcher: Bool = false
     
     @StateObject private var customTweakManager = CustomTweakManager.shared
     @State private var showCustomTweakCreator: Bool = false
@@ -678,6 +679,9 @@ struct ContentView: View {
             }
             .sheet(isPresented: $showFileManager) {
                 SystemFileManagerView()
+            }
+            .sheet(isPresented: $showPatcher) {
+                IPAPatcherView()
             }
     }
     
@@ -887,6 +891,17 @@ struct ContentView: View {
             }
             .padding(.trailing, 8)
             
+            Button(action: {
+                withAnimation {
+                    showPatcher.toggle()
+                }
+            }) {
+                Image(systemName: "hammer.fill")
+                    .font(.system(size: 18, weight: .medium))
+                    .foregroundColor(ToolkitColors.accent.opacity(0.9))
+            }
+            .padding(.trailing, 8)
+
         }
         .padding(.horizontal, 22)
         .padding(.vertical, 16)
